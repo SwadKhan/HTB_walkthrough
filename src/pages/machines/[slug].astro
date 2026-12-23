@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import InfoBox from '../../components/InfoBox.astro';
 import TagPills from '../../components/TagPills.astro';
@@ -9,13 +9,13 @@ import ReadingProgress from '../../components/ReadingProgress.astro';
 
 export async function getStaticPaths() {
   const entries = await getCollection('machines', ({ data }) => !data.draft);
-  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
 const { data } = entry;
 const isRetired = data.status === 'retired';
-const { Content } = await entry.render();
+const { Content } = await render(entry);
 
 // Rough reading-time estimate from the raw markdown body
 const bodyText = (entry.body ?? '').toString();
@@ -44,7 +44,7 @@ const publicCves = isRetired ? data.cves : [];
           <div class="crumbs mono">
             <span>machines</span>
             <span class="sep">/</span>
-            <span class="accent">{entry.slug}</span>
+            <span class="accent">{entry.id}</span>
             {isRetired
               ? <span class="chip retired">RETIRED</span>
               : <span class="chip locked">&#128274; ACTIVE</span>}
@@ -105,7 +105,7 @@ const publicCves = isRetired ? data.cves : [];
       )}
 
       <RelatedMachines
-        currentSlug={entry.slug}
+        currentSlug={entry.id}
         techniques={publicTechniques}
         os={data.os}
         difficulty={data.difficulty}

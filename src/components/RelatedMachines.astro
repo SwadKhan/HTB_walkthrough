@@ -13,7 +13,7 @@ const { currentSlug, techniques, os, difficulty, limit = 3 } = Astro.props;
 
 const all = await getCollection('machines', ({ data }) => !data.draft);
 const scored = all
-  .filter((m) => m.slug !== currentSlug)
+  .filter((m) => m.id !== currentSlug)
   .map((m) => {
     const overlap = techniques.filter((t) => m.data.techniques.includes(t)).length;
     const osMatch = os && m.data.os === os ? 1 : 0;
@@ -31,7 +31,7 @@ const scored = all
     <div class="grid">
       {scored.map((m) => (
         <MachineCard
-          slug={m.slug}
+          slug={m.id}
           title={m.data.title}
           summary={m.data.summary}
           status={m.data.status}

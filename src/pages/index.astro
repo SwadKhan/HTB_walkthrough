@@ -46,7 +46,7 @@ const publishedCount = published.length;
         <div class="grid">
           {published.map((m) => (
             <MachineCard
-              slug={m.slug}
+              slug={m.id}
               title={m.data.title}
               summary={m.data.summary}
               status={m.data.status}
@@ -69,7 +69,7 @@ const publishedCount = published.length;
         <div class="grid">
           {locked.map((m) => (
             <MachineCard
-              slug={m.slug}
+              slug={m.id}
               title={m.data.title}
               summary={m.data.summary}
               status={m.data.status}

@@ -1,4 +1,6 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 /**
  * Each machine writeup is one Markdown file in src/content/machines/.
@@ -13,7 +15,7 @@ import { defineCollection, z } from 'astro:content';
  * is officially retired (not just "expired"/seasonal-inactive).
  */
 const machines = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/machines' }),
   schema: z.object({
     title: z.string(),
     machine: z.string(),
