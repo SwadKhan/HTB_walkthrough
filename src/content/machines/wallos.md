@@ -6,7 +6,9 @@ ownedUser: true
 ownedRoot: true
 techniques: []
 cves: []
-summary: "Solved (user and root). Writeup will be published once HTB retires this machine."
+summary: "Owned user and root. Full writeup will be published once the machine retires."
 proof: "/proof/wallos.png"
 draft: false
 ---
+
+_Writeup locked until this machine retires._
