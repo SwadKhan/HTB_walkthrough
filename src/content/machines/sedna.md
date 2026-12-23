@@ -6,9 +6,7 @@ ownedUser: true
 ownedRoot: true
 techniques: []
 cves: []
-summary: "Owned user and root. Full writeup will be published once the machine retires."
+summary: "Solved (user and root). Writeup will be published once HTB retires this machine."
 proof: "/proof/sedna.png"
 draft: false
 ---
-
-_Writeup locked until this machine retires._
